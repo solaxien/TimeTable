@@ -150,7 +150,6 @@ def generate_excel_template(
     lists_ws = wb.create_sheet("Lists")
     _populate_lists_sheet(lists_ws)
     lists_ws.sheet_state = "veryHidden"
-    _protect_workbook(wb)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output_path)
     return output_path
@@ -162,7 +161,8 @@ def _populate_lists_sheet(ws):
         cell = ws.cell(row=1, column=col_index, value=heading)
         cell.font = HEADER_FONT
         cell.fill = HEADER_FILL
-        for row_index, value in enumerate(values, start=2):\r\n            ws.cell(row=row_index, column=col_index, value=value)
+        for row_index, value in enumerate(values, start=2):
+            ws.cell(row=row_index, column=col_index, value=value)
         ws.column_dimensions[get_column_letter(col_index)].width = max(16, len(heading) + 2)
 
 
@@ -239,7 +239,8 @@ def _style_required_blank_rows(ws, column_count, last_row):
     formula = f'COUNTA($A2:${get_column_letter(column_count)}2)>0'
     rule = FormulaRule(formula=[formula], fill=copy(INPUT_FILL))
     ws.conditional_formatting.add(f"A2:{get_column_letter(column_count)}{last_row}", rule)
-`r`n
+
+
 
 
 
