@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Conflict Report</h1>
+
+{% for conflict in sample_conflicts %}
+<div class="conflict-card">
+    <h3>{{ conflict.type }}</h3>
+    <p>{{ conflict.message }}</p>
+</div>
+{% endfor %}
+{% endblock %}

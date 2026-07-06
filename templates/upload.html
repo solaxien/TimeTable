@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Upload Input Excel</h1>
+
+<form method="POST" enctype="multipart/form-data" class="upload-box">
+    <label>Select Excel File</label>
+    <input type="file" name="excel_file" accept=".xlsx,.xls">
+
+    <button type="submit">Upload</button>
+</form>
+
+{% if uploaded_file_name %}
+<div class="success">
+    Uploaded: {{ uploaded_file_name }}
+    <br>
+    Excel parsing will be added after the input format is finalized.
+</div>
+{% endif %}
+{% endblock %}

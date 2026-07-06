@@ -1,0 +1,11 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Rules | Time Table{% endblock %}
+{% block page_title %}Rules / Constraints{% endblock %}
+
+{% block content %}
+<section class="rules-grid">
+    {% for rule in active_rules %}<article class="rule-card active"><span>Active</span><p>{{ rule }}</p></article>{% endfor %}
+    {% for rule in planned_rules %}<article class="rule-card planned"><span>Planned</span><p>{{ rule }}</p></article>{% endfor %}
+</section>
+{% endblock %}

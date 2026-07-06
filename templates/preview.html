@@ -1,0 +1,14 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Preview | Time Table{% endblock %}
+{% block page_title %}Timetable Preview{% endblock %}
+
+{% block content %}
+<section class="panel table-panel">
+    <h2>Section 4A AIML</h2>
+    <table class="timetable">
+        <thead><tr><th>Day</th><th>Slot 1</th><th>Slot 2</th><th>Slot 3</th><th>Slot 4</th><th>Lunch</th><th>Slot 5</th><th>Slot 6</th></tr></thead>
+        <tbody>{% for day, classes in sample_timetable.items %}<tr><th>{{ day }}</th>{% for item in classes %}<td class="{% if item == 'Lunch' %}lunch{% endif %}">{{ item }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+</section>
+{% endblock %}

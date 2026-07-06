@@ -1,0 +1,43 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Time Table{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-mark">TT</span>
+            <div>
+                <strong>Time Table</strong>
+                <span>University Admin</span>
+            </div>
+        </div>
+        <nav class="nav">
+            <a href="{% url 'core:dashboard' %}">Dashboard</a>
+            <a href="{% url 'core:create_template' %}">Create Template</a>
+            <a href="{% url 'core:upload_excel' %}">Upload Excel</a>
+            <a href="{% url 'core:validate_input' %}">Validate Input</a>
+            <a href="{% url 'core:rules' %}">Rules</a>
+            <a href="{% url 'core:generate' %}">Generate</a>
+            <a href="{% url 'core:preview' %}">Preview</a>
+            <a href="{% url 'core:conflict_report' %}">Conflicts</a>
+            <a href="{% url 'core:export' %}">Export</a>
+        </nav>
+    </aside>
+    <main class="content">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">{% block eyebrow %}Coordinator Console{% endblock %}</p>
+                <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            </div>
+            <a class="button secondary" href="{% url 'core:create_template' %}">New Template</a>
+        </header>
+        {% block content %}{% endblock %}
+    </main>
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

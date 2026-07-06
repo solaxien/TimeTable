@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Constraint Settings</h1>
+
+<div class="constraint-list">
+    <div class="constraint enabled">No faculty can teach two classes at the same time</div>
+    <div class="constraint enabled">No section can have two classes at the same time</div>
+    <div class="constraint enabled">No room can be assigned to two sections at the same time</div>
+    <div class="constraint enabled">Labs must be assigned in continuous slots</div>
+    <div class="constraint enabled">Faculty workload depends on post/designation</div>
+    <div class="constraint pending">Dean / HOD availability rules to be finalized</div>
+    <div class="constraint pending">Preferred lab slots to be finalized</div>
+</div>
+{% endblock %}

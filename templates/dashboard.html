@@ -1,0 +1,32 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Dashboard | Time Table{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="metric-grid">
+    <article class="metric-card"><span>Templates Created</span><strong>{{ templates_created }}</strong></article>
+    <article class="metric-card"><span>Input Files Uploaded</span><strong>{{ input_files_uploaded }}</strong></article>
+    <article class="metric-card"><span>Timetables Generated</span><strong>{{ timetables_generated }}</strong></article>
+    <article class="metric-card danger"><span>Conflicts Found</span><strong>{{ conflicts_found }}</strong></article>
+</section>
+<section class="two-column">
+    <article class="panel">
+        <h2>Current Workflow Status</h2>
+        <ol class="workflow">
+            <li class="done">Generate structured Excel template</li>
+            <li>Fill subject, lecturer, minor, and elective details</li>
+            <li>Upload completed workbook</li>
+            <li>Validate input and generate timetable</li>
+        </ol>
+    </article>
+    <article class="panel">
+        <h2>Quick Actions</h2>
+        <div class="action-list">
+            <a class="button" href="{% url 'core:create_template' %}">Generate Excel Template</a>
+            <a class="button secondary" href="{% url 'core:upload_excel' %}">Upload Completed Excel</a>
+            <a class="button ghost" href="{% url 'core:rules' %}">Review Active Rules</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Conflicts | Time Table{% endblock %}
+{% block page_title %}Conflict Report{% endblock %}
+
+{% block content %}
+<section class="rules-grid">
+    {% for conflict in sample_conflicts %}<article class="rule-card conflict"><span>{{ conflict.severity }}</span><h2>{{ conflict.type }}</h2><p>{{ conflict.description }}</p><small>{{ conflict.suggestion }}</small></article>{% endfor %}
+</section>
+{% endblock %}

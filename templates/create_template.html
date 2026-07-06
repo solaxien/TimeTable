@@ -1,0 +1,36 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Create Template | Time Table{% endblock %}
+{% block page_title %}Create Template{% endblock %}
+
+{% block content %}
+<section class="two-column wide-left">
+    <form class="panel form-panel" method="post">
+        {% csrf_token %}
+        <h2>Template Details</h2>
+        <div class="form-grid">
+            {% for field in form %}
+                <label class="field">
+                    <span>{{ field.label }}</span>
+                    {{ field }}
+                    {% if field.errors %}<small class="error-text">{{ field.errors|join:", " }}</small>{% endif %}
+                </label>
+            {% endfor %}
+        </div>
+        <button class="button" type="submit">Generate Excel Template</button>
+    </form>
+    <aside class="panel">
+        <h2>Download Template</h2>
+        {% if latest_template %}
+            <div class="download-card">
+                <strong>{{ latest_template.department }}</strong>
+                <span>Semester {{ latest_template.semester }} - {{ latest_template.academic_year }}</span>
+                <span>Created {{ latest_template.created_at|date:"M d, Y H:i" }}</span>
+                <a class="button" href="{{ latest_template.file.url }}">Download Template</a>
+            </div>
+        {% else %}
+            <p class="muted">Generate a workbook to make the download available here.</p>
+        {% endif %}
+    </aside>
+</section>
+{% endblock %}
